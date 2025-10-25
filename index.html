@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 8: Работа с data-атрибутами</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #607D8B;
+            padding-bottom: 10px;
+        }
+        
+        .task-description {
+            background-color: #f9f9f9;
+            border-left: 4px solid #607D8B;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .console-instruction {
+            background-color: #fffde7;
+            border-left: 4px solid #FFC107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        
+        .demo-area {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .product-card {
+            background-color: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            border-color: #607D8B;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-card.selected {
+            border-color: #607D8B;
+            background-color: #e8f4f8;
+        }
+        
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            color: #607D8B;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-category {
+            background-color: #607D8B;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .product-info {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .info-panel {
+            background-color: #e3f2fd;
+            border: 2px solid #607D8B;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 100px;
+        }
+        
+        .info-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #607D8B;
+            margin-bottom: 15px;
+        }
+        
+        .info-content {
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #607D8B;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #455A64;
+        }
+        
+        .filter-active {
+            background-color: #4CAF50;
+        }
+        
+        .filter-active:hover {
+            background-color: #45a049;
+        }
+        
+        .empty-info {
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Работа с data-атрибутами</h1>
+
+
+
+    <div class="demo-area">
+        <div class="controls">
+            <button onclick="filterByCategory('all')" id="allBtn" class="filter-active">Все товары</button>
+            <button onclick="filterByCategory('electronics')" id="electronicsBtn">Электроника</button>
+            <button onclick="filterByCategory('clothing')" id="clothingBtn">Одежда</button>
+            <button onclick="filterByCategory('books')" id="booksBtn">Книги</button>
+            <button onclick="sortProducts('price-asc')">Цена ↑</button>
+            <button onclick="sortProducts('price-desc')">Цена ↓</button>
+            <button onclick="clearSelection()">Очистить выбор</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <div class="product-card" data-id="1" data-name="Смартфон iPhone" data-price="50000" data-category="electronics" data-description="Современный смартфон с отличной камерой" data-brand="Apple" data-rating="4.8">
+                <div class="product-name">Смартфон iPhone</div>
+                <div class="product-price">50,000 ₽</div>
+                <div class="product-category">Электроника</div>
+                <div class="product-info">Apple • Рейтинг: 4.8</div>
+            </div>
+
+            <div class="product-card" data-id="2" data-name="Футболка" data-price="1500" data-category="clothing" data-description="Удобная хлопковая футболка" data-brand="Nike" data-rating="4.2">
+                <div class="product-name">Футболка</div>
+                <div class="product-price">1,500 ₽</div>
+                <div class="product-category">Одежда</div>
+                <div class="product-info">Nike • Рейтинг: 4.2</div>
+            </div>
+
+            <div class="product-card" data-id="3" data-name="Книга JavaScript" data-price="2000" data-category="books" data-description="Полное руководство по JavaScript" data-brand="O'Reilly" data-rating="4.9">
+                <div class="product-name">Книга JavaScript</div>
+                <div class="product-price">2,000 ₽</div>
+                <div class="product-category">Книги</div>
+                <div class="product-info">O'Reilly • Рейтинг: 4.9</div>
+            </div>
+
+            <div class="product-card" data-id="4" data-name="Ноутбук" data-price="80000" data-category="electronics" data-description="Мощный ноутбук для работы и игр" data-brand="Dell" data-rating="4.5">
+                <div class="product-name">Ноутбук</div>
+                <div class="product-price">80,000 ₽</div>
+                <div class="product-category">Электроника</div>
+                <div class="product-info">Dell • Рейтинг: 4.5</div>
+            </div>
+
+            <div class="product-card" data-id="5" data-name="Джинсы" data-price="3500" data-category="clothing" data-description="Стильные джинсы из качественного денима" data-brand="Levi's" data-rating="4.3">
+                <div class="product-name">Джинсы</div>
+                <div class="product-price">3,500 ₽</div>
+                <div class="product-category">Одежда</div>
+                <div class="product-info">Levi's • Рейтинг: 4.3</div>
+            </div>
+
+            <div class="product-card" data-id="6" data-name="Учебник CSS" data-price="1800" data-category="books" data-description="Современные методы верстки с CSS" data-brand="Эксмо" data-rating="4.6">
+                <div class="product-name">Учебник CSS</div>
+                <div class="product-price">1,800 ₽</div>
+                <div class="product-category">Книги</div>
+                <div class="product-info">Эксмо • Рейтинг: 4.6</div>
+            </div>
+        </div>
+
+        <div class="info-panel" id="infoPanel">
+            <div class="empty-info">Выберите товар, чтобы увидеть подробную информацию</div>
+        </div>
+    </div>
+
+    <div class="console-instruction">
+        <h3>✅ Проверка результатов:</h3>
+        <p>Откройте консоль разработчика (F12) для просмотра информации о data-атрибутах.</p>
+        <p>Попробуйте кликать на товары, фильтровать и сортировать каталог.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
